@@ -1,0 +1,26 @@
+[
+  {
+    "file": "1-cover.jpg",
+    "query": "?shot=cover",
+    "viewport": { "width": 1280, "height": 720 },
+    "description": "Cover: Sunken Kingdom twin plates side by side, 3 hollow gold rings on both sides, 4 unfound including giant color/object diffs, giant 4 LEFT counter and 7 seal slots"
+  },
+  {
+    "file": "2-perfect.jpg",
+    "query": "?shot=perfect",
+    "viewport": { "width": 1280, "height": 720 },
+    "description": "Perfect Restoration: Last Platform sunset plate with all 7 sealed, PERFECTLY RESTORED stamp overlay, 3 stars, stats bar, and next scene CTA"
+  },
+  {
+    "file": "3-archive.jpg",
+    "query": "?shot=archive",
+    "viewport": { "width": 1280, "height": 720 },
+    "description": "Atlas Archive: 7 distinct world chapter cards with custom palettes, painted emblems, 4 scene dots each, 89/196 progress, and unlocked badges"
+  },
+  {
+    "file": "4-mobile.jpg",
+    "query": "?shot=mobile",
+    "viewport": { "width": 412, "height": 892 },
+    "description": "Mobile Portrait: Skyborne stacked full-width twin plates with giant 3 LEFT counter, 7 seal slots, and active Hint button between panels"
+  }
+]
