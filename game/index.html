@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AFTERIMAGE ATLAS: Twin Restoration — 7 Worlds, 28 Scenes, 196 Hidden Changes</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== ACTIVE TWIN RESTORATION VIEW ==================== -->
+    <main id="play-view" class="play-view">
+      <header class="top-hud">
+        <div class="hud-left">
+          <div class="world-row">
+            <span id="world-badge" class="world-badge">W1 · SUNKEN KINGDOM</span>
+            <button id="btn-archive" type="button" class="btn-atlas" title="Open 7-World Archive (A)">ARCHIVE</button>
+          </div>
+          <h1 id="scene-title" class="scene-title">Coral Archway Market</h1>
+        </div>
+
+        <div class="hud-center" aria-live="polite">
+          <div id="giant-counter" class="giant-counter">4 LEFT</div>
+          <div id="seal-slots" class="seal-slots" aria-label="7 Restoration Seals"></div>
+        </div>
+
+        <div class="hud-right">
+          <div class="stat-pill">
+            <span class="stat-label">TIME</span>
+            <span id="stat-timer" class="stat-value">01:30</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">SCORE</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill stat-combo-pill">
+            <span class="stat-label">COMBO</span>
+            <span id="stat-combo" class="stat-value combo-val">x1</span>
+          </div>
+          <button id="btn-hint" type="button" class="btn-hint" title="Pulse a remaining difference (H)">HINT (3)</button>
+          <button id="btn-restart" type="button" class="btn-icon" title="Restart plate (R)">↻</button>
+          <button id="btn-mute" type="button" class="btn-icon btn-sfx" title="Toggle sound (M)">SFX ON</button>
+        </div>
+      </header>
+
+      <section class="twin-stage" aria-label="Twin Restoration Plates">
+        <div class="panel-frame panel-orig">
+          <span class="panel-tag">ORIGINAL</span>
+          <canvas id="canvas-orig" class="twin-canvas"></canvas>
+        </div>
+
+        <div class="restoration-seam" aria-hidden="true">
+          <span class="seam-gem"></span>
+        </div>
+
+        <!-- Mobile-only center restoration bar sitting right between the stacked twin panels -->
+        <div id="mobile-mid-bar" class="mobile-mid-bar">
+          <div id="giant-counter-mobile" class="giant-counter mobile-counter">3 LEFT</div>
+          <div id="seal-slots-mobile" class="seal-slots mobile-seals"></div>
+          <button id="btn-hint-mobile" type="button" class="btn-hint mobile-hint-btn">HINT (2)</button>
+        </div>
+
+        <div class="panel-frame panel-after">
+          <span class="panel-tag tag-after">AFTERIMAGE</span>
+          <canvas id="canvas-after" class="twin-canvas"></canvas>
+        </div>
+
+        <!-- Perfect / Complete / Timeout Stamp Overlay -->
+        <div id="complete-overlay" class="complete-overlay hidden" role="dialog" aria-modal="true">
+          <div class="stamp-card">
+            <div class="wax-stamp-wrap">
+              <div id="stamp-title" class="stamp-title">PERFECTLY RESTORED</div>
+              <div id="stamp-subtitle" class="stamp-subtitle">World III: Last Platform · Sunset Express Bay</div>
+            </div>
+            <div id="overlay-stars" class="overlay-stars" aria-label="Stars earned">★★★</div>
+            <div class="overlay-stats">
+              <div class="ov-stat">
+                <span class="ov-label">TIME LEFT</span>
+                <span id="ov-time" class="ov-val">00:47</span>
+              </div>
+              <div class="ov-stat">
+                <span class="ov-label">SCORE</span>
+                <span id="ov-score" class="ov-val">4,250</span>
+              </div>
+              <div class="ov-stat">
+                <span class="ov-label">ACCURACY</span>
+                <span id="ov-accuracy" class="ov-val">100%</span>
+              </div>
+              <div class="ov-stat">
+                <span class="ov-label">BEST COMBO</span>
+                <span id="ov-combo" class="ov-val">x7</span>
+              </div>
+              <div class="ov-stat">
+                <span class="ov-label">ATLAS</span>
+                <span id="ov-atlas" class="ov-val">89/196</span>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button id="btn-next-scene" type="button" class="btn-primary">NEXT SCENE →</button>
+              <button id="btn-retry" type="button" class="btn-secondary">REPLAY</button>
+              <button id="btn-overlay-archive" type="button" class="btn-secondary">ATLAS ARCHIVE</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bottom-strip">
+        <span id="status-toast" class="status-toast">Click either picture to lock a Twin Restoration Seal</span>
+        <span class="hotkey-hint">H: Hint · N: Next · R: Restart · A: Archive · M: Sound</span>
+      </footer>
+    </main>
+
+    <!-- ==================== 7-WORLD ATLAS ARCHIVE VIEW ==================== -->
+    <section id="archive-view" class="archive-view hidden" aria-label="7-World Atlas Archive">
+      <header class="archive-header">
+        <div class="archive-title-block">
+          <div class="archive-kicker">TWIN RESTORATION COMPENDIUM · 7 WORLDS · 28 PLATES</div>
+          <h2 class="archive-title">AFTERIMAGE ATLAS</h2>
+        </div>
+
+        <div class="archive-progress-block">
+          <div class="archive-numbers">
+            <span id="archive-total" class="archive-total">0 / 196</span>
+            <span id="archive-scenes" class="archive-sub">0 / 28 SCENES</span>
+            <span id="archive-stars" class="archive-stars">0 ★</span>
+          </div>
+          <div class="archive-bar">
+            <div id="archive-fill" class="archive-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="btn-back-to-play" type="button" class="btn-primary archive-return">RETURN TO PLATE</button>
+      </header>
+
+      <div id="archive-badges" class="archive-badges"></div>
+
+      <div id="world-grid" class="world-grid"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
